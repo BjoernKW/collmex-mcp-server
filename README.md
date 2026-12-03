@@ -8,7 +8,7 @@ The SDK is currently distributed from source. From a directory containing neithe
 
 ```sh
 git clone https://github.com/BjoernKW/collmex-java-sdk.git
-git -C collmex-java-sdk checkout 4b0c16c277e84e8833c9e3ce588cb105b986ab4508139b0693931c7dac625fbb
+git -C collmex-java-sdk checkout 6a35a8346564b38da02f14f94c72f0944b28bf510c1837d452551ab69fe65332
 mvn -f collmex-java-sdk/pom.xml clean install
 git clone https://github.com/BjoernKW/collmex-mcp-server.git
 cd collmex-mcp-server

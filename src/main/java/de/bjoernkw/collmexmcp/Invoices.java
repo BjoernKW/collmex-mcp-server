@@ -47,15 +47,17 @@ class Invoices {
       String reference) {}
 
   List<CollmexRecord> send(List<CollmexRecord> batch) {
+    boolean writes = batch.stream().anyMatch(row -> row.type().equals("CMXINV"));
+    String retryAdvice = writes ? " Check the account before retrying this write." : "";
     try {
       return exchange.send(batch);
     } catch (InterruptedException ex) {
       Thread.currentThread().interrupt();
       throw new IllegalStateException(
-          "Collmex exchange interrupted. Check the account before retrying a write.");
+          "Collmex exchange interrupted." + retryAdvice, ex);
     } catch (IOException ex) {
       throw new IllegalStateException(
-          "Collmex exchange failed. Check the account before retrying a write.", ex);
+          "Collmex exchange failed." + retryAdvice, ex);
     }
   }
 
